@@ -64,4 +64,17 @@ JOIN (
 WHERE e.salary > dept_avg.avg_salary
 ORDER BY d.name ASC, e.salary DESC;
 
+-- TASK 4: Cities with the Most Gold Loyalty Customers
+-- Counts customers labeled 'Gold', grouped by city.
+-- Tie-broken alphabetically by city name.
+
+SELECT
+    city,
+    COUNT(*) AS gold_customer_count
+FROM customers
+WHERE loyalty_level = 'Gold'
+GROUP BY city
+ORDER BY gold_customer_count DESC, city ASC;
+
+
 
