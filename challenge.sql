@@ -25,3 +25,43 @@ FROM order_items oi
 JOIN products p ON p.id = oi.product_id
 GROUP BY p.category
 ORDER BY revenue DESC;
+
+
+
+-- TASK 2 VARIANT: Revenue by Category (Delivered Orders Only)
+-- Restricts to status = 'Delivered' to show realized/confirmed revenue.
+-- Compare rankings to the all-orders version in INSIGHTS.md.
+
+SELECT
+    p.category,
+    ROUND(SUM(oi.quantity * oi.unit_price), 2) AS revenue
+FROM order_items oi
+JOIN orders  o  ON o.id  = oi.order_id
+JOIN products p ON p.id  = oi.product_id
+WHERE o.status = 'Delivered'
+GROUP BY p.category
+ORDER BY revenue DESC;
+
+
+-- TASK 3: Employees Earning Above Their Department Average
+-- A derived subquery computes the average salary per department.
+-- The outer query joins each employee to their department average
+-- and keeps only those earning strictly more than that average.
+
+SELECT
+    e.first_name,
+    e.last_name,
+    d.name                        AS department,
+    e.salary                      AS employee_salary,
+    ROUND(dept_avg.avg_salary, 2) AS dept_avg_salary
+FROM employees e
+JOIN departments d ON d.id = e.department_id
+JOIN (
+    SELECT department_id, AVG(salary) AS avg_salary
+    FROM employees
+    GROUP BY department_id
+) dept_avg ON dept_avg.department_id = e.department_id
+WHERE e.salary > dept_avg.avg_salary
+ORDER BY d.name ASC, e.salary DESC;
+
+
