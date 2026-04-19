@@ -76,5 +76,15 @@ WHERE loyalty_level = 'Gold'
 GROUP BY city
 ORDER BY gold_customer_count DESC, city ASC;
 
+-- TASK 4 EXTENSION: Full Loyalty Distribution by City
+-- Pivots Gold / Silver / Bronze counts side-by-side per city
+-- to reveal geographic loyalty patterns (see INSIGHTS.md).
 
-
+SELECT
+    city,
+    SUM(CASE WHEN loyalty_level = 'Gold'   THEN 1 ELSE 0 END) AS gold,
+    SUM(CASE WHEN loyalty_level = 'Silver' THEN 1 ELSE 0 END) AS silver,
+    SUM(CASE WHEN loyalty_level = 'Bronze' THEN 1 ELSE 0 END) AS bronze
+FROM customers
+GROUP BY city
+ORDER BY gold DESC, city ASC;
